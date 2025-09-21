@@ -1,0 +1,63 @@
+import { Client, Account, ID } from 'appwrite';
+import conf from '../conf';
+
+export class AuthService {
+    client = new Client();
+    account;
+
+    constructor() {
+        this.client.setEndpoint(conf.appwriteUrl).setProject(conf.appwriteProjectId);
+        this.account = new Account(this.client);
+    }
+    async registerUser({email, password, name}) {
+        try {
+            const userAccount = await this.account.create(ID.unique(), email, password, name);
+            if(userAccount) {
+                return this.login({email, password});
+            }
+            else {
+                return userAccount;
+            }
+        } catch(error) {
+            throw error;
+        }
+    }
+    async login({email, password}) {
+        try {
+            return await this.account.createEmailPasswordSession(email, password);
+        } catch(error) {
+            throw error;
+        }
+    }
+    async logout() {
+        try {
+            await this.account.deleteSessions();
+        } catch(error) {
+            throw error;
+        }
+    }
+    async getCurrentUser() {
+        try {
+            return await this.account.get();
+        } catch(error) {
+            throw error;
+        }
+    }
+    async updateEmail({email, password}) {
+        try {
+            return await this.account.updateEmail(email, password)
+        } catch(error) {
+            throw error;
+        }
+    }
+    async updatePassword({newPassword, oldPassword}) {
+        try {
+            return await this.account.updatePassword(newPassword, oldPassword)
+        } catch(error) {
+            throw error;
+        }
+    }
+}
+
+const authService = new AuthService();
+export default authService;
