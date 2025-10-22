@@ -1,12 +1,40 @@
-# React + Vite
+# BlogPortal - React.js Project
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Overview
+Just built my first React BlogPortal!  
+A simple yet functional blog portal that allows users to create, read, update, and delete blog posts, integrated with Appwrite for backend services like database and authentication.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
+- User authentication with Appwrite
+- CRUD functionality for blog posts
+- Responsive and consistent UI design
+- Integration with backend services for database and storage
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## What I Learned
+- Core React fundamentals: `useState`, `useEffect`, components, and routing
+- State management using **Redux Toolkit** and async API handling
+- Backend integration using **Appwrite** for authentication, database, and storage
+- Designing a consistent UI (with guidance from ChatGPT)
+
+---
+
+## Tech Stack
+- **Frontend:** React.js  
+- **Backend:** Appwrite (Auth, Database, Storage)  
+- **Other Tools:** ChatGPT for UI design inspiration
+
+---
+
+## Future Plans
+- Add more advanced features like comments, likes, and user profiles  
+- Explore optimized state management patterns and performance improvements  
+- Expand knowledge of full-stack development with React + backend services
+
+---
+
+## Author
+Jasdeep Singh
